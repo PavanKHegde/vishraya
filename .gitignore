@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Local environment overrides (the committed .env holds only public defaults)
+.env.local
+.env.*.local
+
+# Test output
+playwright-report
+test-results

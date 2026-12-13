@@ -1,0 +1,41 @@
+.card {
+  composes: card from './ServiceCard.module.css';
+  height: 100%;
+}
+.card:focus-visible { outline-offset: 4px; }
+
+.number {
+  margin-bottom: 12px;
+  font: 500 12px var(--font-serif);
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+.title {
+  margin-bottom: 4px;
+  font-size: 1.45rem;
+  color: #fff;
+}
+.list { margin: 14px 0 24px; padding: 0; list-style: none; }
+.list li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.more svg { transition: transform 0.25s var(--ease); }
+.card:hover .more svg { transform: translateX(4px); }
+
+@media (min-width: 1200px) {
+  .title { min-height: 2.2em; }
+}

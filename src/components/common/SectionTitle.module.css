@@ -1,0 +1,11 @@
+.title { margin-bottom: clamp(36px, 5vw, 54px); }
+.center { text-align: center; }
+.center .lede { margin-inline: auto; }
+.lede { margin: 18px 0 0; }
+.rule {
+  width: 64px;
+  height: 2px;
+  margin: 22px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.flush { margin-bottom: 0; }

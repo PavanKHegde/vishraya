@@ -1,0 +1,13 @@
+.section { position: relative; padding-block: var(--section-y); }
+
+.navy { background: linear-gradient(180deg, var(--navy), var(--navy-2)); }
+
+/* Light sections re-map the colour tokens so children adapt automatically
+   and keep WCAG AA contrast on cream. */
+.cream {
+  --muted: #4b5568;
+  --accent: #7d5a12;
+  --line-soft: rgba(20, 33, 61, 0.12);
+  background: var(--cream);
+  color: var(--cream-ink);
+}

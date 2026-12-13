@@ -1,0 +1,23 @@
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding: var(--section-y) 0;
+  text-align: center;
+  background:
+    radial-gradient(50% 60% at 50% 40%, rgba(212, 168, 67, 0.1), transparent 70%),
+    var(--ink);
+}
+.code {
+  font: 600 clamp(5rem, 3rem + 10vw, 9rem)/1 var(--font-serif);
+  letter-spacing: 0.05em;
+}
+.title { margin: 10px 0 14px; }
+.text { margin: 0 auto; }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 32px;
+}

@@ -1,0 +1,14 @@
+.split {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+.start { align-items: start; }
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(40px, 6vw, 64px);
+  }
+  .even { grid-template-columns: 1fr 1fr; }
+  .mirror { grid-template-columns: 0.95fr 1.05fr; }
+}

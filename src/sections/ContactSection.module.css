@@ -1,0 +1,31 @@
+.info { margin: 30px 0 0; padding: 0; list-style: none; }
+.item {
+  display: flex;
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--gold);
+}
+.title { margin-bottom: 2px; font-size: 1.3rem; }
+.text { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.text a { color: var(--gold-light); }
+.text a:hover { text-decoration: underline; }
+.address { font-style: normal; }
+.action {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}

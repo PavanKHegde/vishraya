@@ -1,0 +1,45 @@
+/* Vishraya design tokens — taken from the original brand stylesheet */
+:root {
+  /* Surfaces */
+  --ink: #050a14;
+  --navy: #0a1222;
+  --navy-2: #0e1a33;
+  --card: #0f1b33;
+  --card-2: #0b1428;
+  --footer: #050911;
+  --cream: #f6efe2;
+  --cream-ink: #14213d;
+
+  /* Brand gold */
+  --gold: #d4a843;
+  --gold-light: #f1cf7a;
+  --gold-dark: #a87a1e;
+  --gold-gradient: linear-gradient(180deg, var(--gold-light), var(--gold) 55%, var(--gold-dark));
+
+  /* Text */
+  --text: #e9e4d8;
+  --muted: #a9b0c0;
+  --accent: var(--gold);          /* eyebrows, small accent text */
+
+  /* Lines */
+  --line: rgba(212, 168, 67, 0.22);
+  --line-soft: rgba(255, 255, 255, 0.08);
+
+  /* Type */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Layout */
+  --container: 1160px;
+  --gutter: clamp(18px, 5vw, 28px);
+  --section-y: clamp(64px, 9vw, 96px);
+  --header-h: 72px;
+
+  /* Motion & depth */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-lg: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+}
+
+@media (min-width: 1100px) {
+  :root { --header-h: 86px; }
+}

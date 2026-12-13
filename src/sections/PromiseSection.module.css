@@ -1,0 +1,13 @@
+.promise {
+  padding: clamp(64px, 9vw, 90px) 0;
+  text-align: center;
+  background:
+    radial-gradient(50% 120% at 50% 100%, rgba(212, 168, 67, 0.14), transparent 70%),
+    var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.title {
+  font-size: clamp(1.35rem, 0.9rem + 2.6vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
