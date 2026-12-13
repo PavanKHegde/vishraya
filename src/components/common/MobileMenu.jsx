@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
 import { ChevronRight, X } from 'lucide-react';
@@ -8,7 +9,11 @@ import Logo from './Logo';
 import { EmailLink, PhoneLink } from './ContactLinks';
 import styles from './MobileMenu.module.css';
 
-/** Full-screen navigation overlay for phones and tablets. */
+/**
+ * Full-screen navigation overlay for phones and tablets.
+ * Rendered into <body> through a portal: the sticky header uses backdrop-filter,
+ * which would otherwise trap this position:fixed overlay inside the header's 72px box.
+ */
 export default function MobileMenu({ open, onClose }) {
   const closeRef = useRef(null);
   const dialogRef = useRef(null);
@@ -50,7 +55,7 @@ export default function MobileMenu({ open, onClose }) {
     };
   }, [open, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <m.div
@@ -99,6 +104,7 @@ export default function MobileMenu({ open, onClose }) {
           </div>
         </m.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

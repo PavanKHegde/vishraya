@@ -13,7 +13,7 @@ const pages = [
   { path: '/terms', title: /^Terms of Use \|/, h1: /Terms of Use/ },
 ];
 
-const isMobile = (testInfo) => testInfo.project.name === 'mobile';
+const isMobile = (testInfo) => testInfo.project.name !== 'desktop';
 
 /** Collects console errors and failed requests; call `.check()` at the end of a test. */
 function watchForErrors(page) {
@@ -76,6 +76,14 @@ test.describe('navigation', () => {
     await expect(dialog).toBeVisible();
     await expect(page.getByRole('button', { name: 'Close menu' })).toBeFocused();
 
+    // The overlay must fill the screen (regression: the header's backdrop-filter once
+    // trapped it inside the 72px navbar) and every link must actually be on screen.
+    const viewport = page.viewportSize();
+    const box = await dialog.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(viewport.height - 1);
+    expect(box.width).toBeGreaterThanOrEqual(viewport.width - 1);
+    await expect(dialog.getByRole('link', { name: 'Contact', exact: true })).toBeInViewport();
+
     // Shift+Tab from the first element wraps to the last one inside the dialog.
     await page.keyboard.press('Shift+Tab');
     expect(await page.evaluate(() => !!document.activeElement.closest('[role="dialog"]'))).toBe(true);
@@ -133,8 +141,8 @@ test.describe('navigation', () => {
   test('back-to-top button appears after scrolling and works', async ({ page }) => {
     await page.goto('/about');
     await expect(page.locator('h1')).toBeVisible();
-    await page.mouse.move(400, 400);
-    await page.mouse.wheel(0, 2500);
+    // Scroll like a visitor would (mobile Safari has no mouse wheel to simulate).
+    await page.evaluate(() => window.scrollBy(0, 2500));
     const button = page.getByRole('button', { name: 'Back to top' });
     await expect(button).toBeVisible();
     await button.click();
