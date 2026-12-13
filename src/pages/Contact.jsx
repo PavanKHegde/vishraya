@@ -4,6 +4,7 @@ import SectionTitle from '../components/common/SectionTitle';
 import CardGrid from '../components/ui/CardGrid';
 import ServiceCard from '../components/ui/ServiceCard';
 import { verticals } from '../data/services';
+import { pageMeta } from '../data/pages';
 import usePageMeta from '../hooks/usePageMeta';
 import ContactSection from '../sections/ContactSection';
 import CTASection from '../sections/CTASection';
@@ -11,10 +12,7 @@ import PageHero from '../sections/PageHero';
 import PromiseSection from '../sections/PromiseSection';
 
 export default function Contact() {
-  usePageMeta(
-    'Contact | Vishraya Global Ventures',
-    'Get in touch with Vishraya Global Ventures for advisory, property, technology, fashion or crop trade enquiries.',
-  );
+  usePageMeta(pageMeta.contact.title, pageMeta.contact.description);
 
   return (
     <>

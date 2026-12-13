@@ -6,6 +6,7 @@ import FeatureList from '../components/ui/FeatureList';
 import IconFrame from '../components/ui/IconFrame';
 import ServiceCard from '../components/ui/ServiceCard';
 import Split from '../components/ui/Split';
+import { pageMeta } from '../data/pages';
 import usePageMeta from '../hooks/usePageMeta';
 import CTASection from '../sections/CTASection';
 import PageHero from '../sections/PageHero';
@@ -46,10 +47,7 @@ const advantages = [
 ];
 
 export default function About() {
-  usePageMeta(
-    'About Us | Vishraya Global Ventures',
-    'A diversified enterprise connecting Indian enterprise, craftsmanship and produce with opportunities across the world.',
-  );
+  usePageMeta(pageMeta.about.title, pageMeta.about.description);
 
   return (
     <>

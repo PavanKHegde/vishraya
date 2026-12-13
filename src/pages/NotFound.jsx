@@ -1,11 +1,10 @@
 import Button from '../components/common/Button';
+import { pageMeta } from '../data/pages';
 import usePageMeta from '../hooks/usePageMeta';
 import styles from './NotFound.module.css';
 
 export default function NotFound() {
-  usePageMeta('Page not found | Vishraya Global Ventures', 'The page you are looking for could not be found.', {
-    noindex: true,
-  });
+  usePageMeta(pageMeta.notFound.title, pageMeta.notFound.description, { noindex: true });
 
   return (
     <section className={styles.page}>

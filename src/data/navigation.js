@@ -29,9 +29,6 @@ export const footerNav = [
 /** Legal links shown in the footer's bottom bar. */
 export const legalNav = Object.values(legalPages).map(({ title, path }) => ({ label: title, path }));
 
-/** Every indexable page, used to build sitemap.xml. */
-export const sitemapPaths = [...mainNav.map((n) => n.path), ...legalNav.map((n) => n.path)];
-
 /** Old static-site URLs (e.g. /about.html) redirected to their new routes. */
 export const legacyRedirects = [
   { from: '/index.html', to: '/' },

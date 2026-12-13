@@ -225,6 +225,20 @@ test.describe('search engines and sharing', () => {
     for (const { path } of pages) expect(sitemap).toContain(`<loc>https://vishraya.co.in${path}</loc>`);
   });
 
+  test('every page is served as its own HTML file with the right metadata', async ({ request }) => {
+    // What crawlers and link previews (Google, WhatsApp, LinkedIn) see before any JavaScript runs.
+    for (const { path, title } of pages) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+      const html = await res.text();
+      const pageTitle = html.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, '&');
+      expect(pageTitle, path).toMatch(title);
+      expect(html, path).toContain(`<link rel="canonical" href="https://vishraya.co.in${path}">`);
+      expect(html, path).toContain(`<meta property="og:url" content="https://vishraya.co.in${path}">`);
+      expect(html.match(/<meta property="og:title" content="([^"]*)"/)[1].replace(/&amp;/g, '&'), path).toBe(pageTitle);
+    }
+  });
+
   test('home page has social previews and organisation data', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://vishraya.co.in/og-image.jpg');

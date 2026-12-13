@@ -1,4 +1,5 @@
 import { Eye, Globe, ShieldCheck, Star } from 'lucide-react';
+import { pageMeta } from '../data/pages';
 import usePageMeta from '../hooks/usePageMeta';
 import AboutSection from '../sections/AboutSection';
 import ApproachSection from '../sections/ApproachSection';
@@ -16,10 +17,7 @@ const values = [
 ];
 
 export default function Home() {
-  usePageMeta(
-    'Vishraya Global Ventures | Rooted in Values. Driven by Vision.',
-    'Vishraya Global Ventures: business advisory, real estate, technology, fashion and commercial crop trade under one trusted name.',
-  );
+  usePageMeta(pageMeta.home.title, pageMeta.home.description);
 
   return (
     <>
